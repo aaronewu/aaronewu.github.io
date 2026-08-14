@@ -80,9 +80,9 @@ export const timelineMilestones: TimelineMilestone[] = [
     projectPath: '/projects/spacex-array-calibration',
   },
   {
-    id: 'ms-robotics',
+    id: 'phd-robotics',
     period: 'Fall 2024 - Present',
-    title: 'M.S. in Robotics',
+    title: 'Ph.D. in Robotics',
     summary:
       'Pursuing graduate work in robotics with emphasis on autonomous systems, sim-to-real transfer, and state estimation.',
   },

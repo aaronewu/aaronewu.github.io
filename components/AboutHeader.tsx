@@ -25,7 +25,7 @@ export default function AboutHeader() {
         <div className="about-header-text">
           <h1 style={{ margin: 0, lineHeight: 1.2 }}>Aaron E. Wu</h1>
           <div style={{ marginTop: '0.35rem', fontSize: '1rem', lineHeight: '1.75', color: '#475569' }}>
-            Master of Science student in Robotics at <strong>Georgia Institute of Technology</strong>,
+            Ph.D. student in Robotics at <strong>Georgia Institute of Technology</strong>,
             with interests in deep reinforcement learning, sim-to-real transfer, and state
             estimation for autonomous systems.
           </div>
@@ -33,7 +33,7 @@ export default function AboutHeader() {
       </div>
 
       <div style={{ marginTop: '0.75rem', fontSize: '0.875rem' }}>
-        <a href="/resume/Aaron_Wu_MS.pdf" target="_blank" rel="noopener noreferrer">
+        <a href="/resume/Aaron_Wu_Resume.pdf" target="_blank" rel="noopener noreferrer">
           Resume (PDF)
         </a>
         {' · '}
