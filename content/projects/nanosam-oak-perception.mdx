@@ -1,0 +1,56 @@
+---
+title: "Real-Time Edge Object Segmentation with NanoSAM & OAK-D (ROS 2)"
+organization: Georgia Tech Robotics · Edge Perception Stack
+role: Author & Systems Developer
+period: 2026 – Present
+abstract: Self-contained arm64 Docker runtime (aaron2002wu/nanosam_oak:v3) combining Luxonis OAK-D stereo RGB-D sensing, TensorRT-accelerated NanoSAM segmentation, Ultralytics object detection, and ROS 2 Humble with Foxglove telemetry on NVIDIA Jetson Orin edge compute.
+dockerUrl: https://hub.docker.com/repository/docker/aaron2002wu/nanosam_oak/tags/v3/sha256-8da958dd7b774cdf7bc52bfb557e922d13930496586331342955e75db0afb138
+---
+
+Running foundation-style segmentation models on embedded robot compute typically breaks on dependency friction across JetPack, CUDA, TensorRT, `torch2trt`, OpenCV, and ROS 2 camera drivers. This project packages a reproducible, hardware-accelerated RGB-D object segmentation stack targeting **NVIDIA Jetson Orin (`linux/arm64`, compute capability `sm_87`)** paired with **Luxonis OAK-D stereo RGB-D cameras**.
+
+## System Pipeline
+
+<NanoSamDiagram />
+
+## Runtime Stack
+
+<table className="booktabs">
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>Components</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td className="col-period">Compute Base</td>
+      <td>Ubuntu 22.04 (<code>linux/arm64</code>), JetPack 6, CUDA 12.6, cuDNN 9.4, PyCUDA (<code>sm_87</code>)</td>
+    </tr>
+    <tr>
+      <td className="col-period">Segmentation &amp; ML</td>
+      <td>NVIDIA NanoSAM, <code>torch2trt</code> / TensorRT, ONNX Runtime, Ultralytics YOLO, HuggingFace Transformers, OpenCV 4.10 (CUDA)</td>
+    </tr>
+    <tr>
+      <td className="col-period">Sensors &amp; Middleware</td>
+      <td>ROS 2 Humble (<code>ros-humble-depthai-ros</code>, <code>cv_bridge</code>, <code>image_transport</code>, <code>foxglove-bridge</code>)</td>
+    </tr>
+    <tr>
+      <td className="col-period">Artifact</td>
+      <td><code>aaron2002wu/nanosam_oak:v3</code> (published on Docker Hub)</td>
+    </tr>
+  </tbody>
+</table>
+
+## Reproducibility
+
+The prebuilt Jetson image is published on Docker Hub for direct deployment on Orin-class edge hardware:
+
+```bash
+docker pull aaron2002wu/nanosam_oak:v3
+```
+
+## Ongoing Work
+
+- Back-projecting real-time NanoSAM instance masks against aligned OAK-D stereo depth frames to produce 3D object point clouds and bounding volumes in ROS 2.
+- Integrating persistent multi-frame object tracking and lightweight 3D spatial memory for downstream robot navigation and outdoor/indoor field deployment.

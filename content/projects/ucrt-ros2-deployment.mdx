@@ -1,0 +1,29 @@
+---
+title: Distributed ROS 2 + Docker Architecture for Multi-Domain Testbeds
+organization: Aerospace Systems Design Lab (ASDL)
+role: Graduate Researcher
+period: Fall 2024 – Present
+abstract: Containerized ROS 2 architecture for perception, sensor fusion, navigation, and hardware-in-the-loop validation across heterogeneous air, ground, and marine platforms in the ONR-funded Unmanned Collaborative Research Testbed (UCRT).
+paperUrls:
+  - https://ieeexplore.ieee.org/document/11245088
+  - https://ieeexplore.ieee.org/document/11244946
+---
+
+Designed a containerized ROS 2 architecture for perception, navigation, and control services across heterogeneous robotic systems in the Aerospace Systems Design Lab. The work emphasizes reproducible deployment, multi-platform integration, and hardware-in-the-loop validation for field robotics.
+
+## Why This Matters
+
+Robotics teams move faster when deployment is consistent, debuggable, and portable across platforms. Isolating drivers, perception, navigation, and low-level control into containerized services over DDS makes system boundaries explicit and lets the same autonomy stack move between simulation, benchtop HITL rigs, and physical vehicles.
+
+## System Topology
+
+<ContainerGraph />
+
+## Simulation & Validation
+
+- Built a Gazebo-based simulator generating 100k+ trajectories for training residual models of 3-DOF marine dynamics, alongside custom provisioning scripts to standardize workstation and onboard setup.
+- Designed a real-time embedded Hardware-in-the-Loop (HITL) testing framework for autonomous surface vehicles to validate localization and state-estimation pipelines prior to field deployment.
+
+## Outcome
+
+Standardized containerized deployment patterns allowed researchers across air, ground, and marine subteams to reproduce runtime environments, run repeatable cross-platform tests, and share software infrastructure across the UCRT testbed.

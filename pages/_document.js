@@ -2,25 +2,34 @@ import { Html, Head, Main, NextScript } from 'next/document'
 
 export default function Document() {
   const meta = {
-    title: 'Aaron Wu',
-    description: 'Personal portfolio and blog of Aaron Wu.',
-    image: 'https://assets.vercel.com/image/upload/q_auto/front/vercel/dps.png'
+    title: 'Aaron E. Wu — Robotics Ph.D. Student, Georgia Tech',
+    description:
+      'Aaron E. Wu is a Ph.D. student in Robotics at Georgia Tech working on autonomous systems, state estimation, real-time perception, and sim-to-real transfer.'
   }
 
   return (
     <Html lang="en">
       <Head>
         <meta name="robots" content="follow, index" />
-        <meta name="description" content={meta.description} />
-        <meta property="og:site_name" content={meta.title} />
-        <meta property="og:description" content={meta.description} />
+        <meta property="og:site_name" content="Aaron E. Wu" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://aaronewu.github.io" />
         <meta property="og:title" content={meta.title} />
-        <meta property="og:image" content={meta.image} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@yourname" />
+        <meta property="og:description" content={meta.description} />
+        <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
-        <meta name="twitter:image" content={meta.image} />
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+        />
       </Head>
       <body>
         <Main />
