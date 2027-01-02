@@ -6,12 +6,14 @@ import { serialize } from 'next-mdx-remote/serialize'
 import PaperLayout from '../../components/PaperLayout'
 import ContainerGraph from '../../components/ContainerGraph'
 import NanoSamDiagram from '../../components/NanoSamDiagram'
+import AgenticPipelineDiagram from '../../components/AgenticPipelineDiagram'
 
 const PROJECTS_DIR = path.join(process.cwd(), 'content', 'projects')
 
 const mdxComponents = {
   ContainerGraph,
-  NanoSamDiagram
+  NanoSamDiagram,
+  AgenticPipelineDiagram
 }
 
 export default function ProjectNotePage({ frontmatter, mdxSource }) {

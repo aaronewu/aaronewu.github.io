@@ -1,43 +1,51 @@
 ---
-title: "Stinger Tug: Fleet-Scale Robotics Course & Outdoor Testbed"
+title: "Stinger Tug: AE x355 Robotics Training Course & Low-Cost Multi-Robot Mapping Testbed"
 organization: Georgia Tech ASDL / Marine Robotics Group
-role: Founding Instructor (AE x355), Electrical & Systems Lead
-period: Fall 2024 – Present
-abstract: Built and scaled the Stinger Tug autonomous surface vehicle program—maintaining hardware stock, lab schedules, and technical onboarding for 8–10 teams of 6–7 students in AE x355—while extending the platform into a compact outdoor field testbed modeled on the UCRT multi-domain architecture.
+role: Founding Instructor & Course Coordinator (AE x355) · Research Mentor
+period: Spring 2025 – Present
+abstract: Recurring semester-long Georgia Tech robotics design course (AE x355) built around the Stinger Tug—a low-cost, ROS 2–based educational autonomous surface vehicle—serving 8–10 student teams of 6–7 students each while supporting an undergraduate research team of four working toward a paper on low-cost outdoor multi-robot mapping as a stepping stone to UCRT.
 paperUrls:
   - https://ieeexplore.ieee.org/document/11245086
 ---
 
-Stinger Tug started as a hands-on autonomous surface vehicle (ASV) platform for bringing new Georgia Tech students into real robotics engineering, and has grown into both a scaled undergraduate/graduate course infrastructure (**AE x355**) and the foundation for a compact outdoor autonomy testbed.
+**Stinger Tug** is a low-cost, modular, **ROS 2–based educational autonomous surface vehicle (ASV)** designed around a **dual purpose**: giving new Georgia Tech students a real physical robot to learn core roboticist skills in **AE x355**, and accumulating a standardized fleet that doubles as a **low-cost outdoor multi-robot mapping testbed**—a practical stepping stone to the larger, heavier vehicles on the ONR-funded Unmanned Collaborative Research Testbed (UCRT).
 
-## Course Operations & Fleet Infrastructure
+<div className="project-gallery">
+  <figure>
+    <img src="/images/stinger_outdoor_testbed.jpeg" alt="Outdoor tank testing setup with Stinger Tug vehicles, buoys, wireless access point, portable power, and ROS 2 ground-station laptops" />
+    <figcaption>Outdoor test tank deployment with Stinger Tug vehicles, buoys, tank-side wireless AP, portable power, and ground-station laptops running live 3D visualization.</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/stingerTug.jpeg" alt="Stinger Tug platform on the water" />
+    <figcaption>Stinger Tug autonomous surface vehicle operating during on-water field trials.</figcaption>
+  </figure>
+</div>
 
-Setting up a physical robotics class that runs reliably semester after semester is a systems-engineering problem of its own. To onboard new students into electrical, embedded compute, perception, and field-testing roles without hardware bottlenecks, I built and maintain the course operations around Stinger Tug:
+## What AE x355 Covers & Recurring Course Logistics (Spring 2025 – Present)
 
-- **Fleet scale:** Support **8–10 concurrent project groups of 6–7 students** (~50–70 students) designing, integrating, and field-testing physical vehicles.
-- **Inventory & hardware readiness:** Maintain component stock, spare subsystems, power/compute kits, and standardized build documentation so teams can recover quickly from hardware failures.
-- **Procurement & finance automation:** Built an automated finance workflow tool to generate and submit funding requests to Student Government (SGA) and route purchase requests through Georgia Tech’s Student Office of Finance accountants—removing administrative bottlenecks in keeping 8–10 student teams stocked with parts.
-- **Lab scheduling & bring-up:** Plan and coordinate structured lab sessions, benchtop bring-up milestones, and safety/field-readiness reviews leading up to on-water testing.
-- **Role onboarding:** Guide new members from initial electrical and software bring-up into independent subsystem ownership across MRG and ONR-aligned research projects.
+**AE x355** is a recurring, hands-on marine robotics design course at Georgia Tech where students learn practical end-to-end robotics engineering—power and electronics assembly, embedded Linux and ROS 2 bring-up, sensing, control, and outdoor tank/lake field testing—by building and running Stinger Tug vehicles from scratch.
 
-## Compact Outdoor Autonomy Testbed
+Since **Spring 2025**, I have coordinated the course's semester-by-semester logistics alongside my graduate Machine Learning TA role:
 
-Building on the reliability achieved through fleet deployment, I am extending Stinger Tug into a **small, rapid-turnaround outdoor field testbed** reminiscent of the ONR-funded Unmanned Collaborative Research Testbed (UCRT):
+- **Fleet scale:** Support **8–10 concurrent student teams of 6–7 students** (~50–70 students/semester) through bring-up, integration, and on-water validation.
+- **Inventory & hardware stock:** Maintain component stock, spare hulls, thrusters, power/compute kits, and standardized build documentation so teams can recover rapidly from hardware failures without losing lab time.
+- **Procurement & finance automation:** Built an automated finance workflow tool to generate and submit funding requests to Student Government (SGA) and route purchase requests through Georgia Tech’s Student Office of Finance accountants—removing administrative bottlenecks in keeping student teams stocked with parts.
+- **Operational handoff:** Documenting lab schedules, inventory checklists, and bring-up procedures to transition recurring course coordination cleanly to incoming student and TA leadership.
 
-- Bridges the gap between benchtop simulation/HITL rigs and large-scale multi-domain vehicles by keeping deployment lightweight enough for frequent single-operator or small-team outdoor runs.
-- Carries over containerized ROS 2 workflows, standardized sensing/compute interfaces, and repeatable logging patterns from UCRT to accelerate real-world testing of perception, state estimation, and multi-agent autonomy.
+## Research Extension: Low-Cost Outdoor Multi-Robot Mapping Testbed
+
+Building directly on the standardized vehicle fleet produced by AE x355, I am currently **guiding a group of four undergraduates toward a research paper** developing the Stinger Tugs as a **low-cost outdoor multi-robot mapping testbed** that serves as an accessible stepping stone to UCRT:
+
+- **Bridging benchtop to full-scale field ops:** Full-scale multi-domain deployments (such as UCRT's larger USVs and UAVs) carry heavy transport, safety, and crew overhead. A compact fleet of Stinger Tugs lets a small research group run frequent outdoor multi-vehicle tank and lake experiments at a fraction of the cost and turnaround time.
+- **Multi-robot mapping focus:** Motivated by recent decentralized, communication-constrained multi-robot mapping research (e.g., metric-semantic and factor-graph/scene-graph approaches such as Kimera-Multi, Hydra-Multi, and SlideSLAM), the testbed pairs containerized ROS 2 stacks, wireless telemetry, and standardized onboard compute to test multi-robot perception, localization, and map sharing under real outdoor networking conditions.
 
 ## Outcome
 
-Established a maintainable multi-robot educational fleet and onboarding pipeline—published at **IEEE OCEANS 2025**—that now doubles as an agile outdoor experimental platform for field robotics research.
+Published at **IEEE OCEANS 2025**, Stinger Tug now serves both as a recurring onboarding pipeline feeding new roboticists into Georgia Tech’s Marine Robotics Group and as an active low-cost outdoor multi-robot mapping testbed.
 
 <div className="project-gallery">
   <figure>
     <img src="/images/lake_day.jpeg" alt="Lake day field testing with the Stinger Tug platform" />
     <figcaption>Lake day field testing with the Stinger Tug platform.</figcaption>
-  </figure>
-  <figure>
-    <img src="/images/stingerTug.jpeg" alt="Stinger Tug platform on the water" />
-    <figcaption>Stinger Tug platform operating on the water.</figcaption>
   </figure>
 </div>

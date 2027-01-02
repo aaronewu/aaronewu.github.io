@@ -6,6 +6,7 @@ export default function ProjectsIndexPage() {
   return (
     <PaperLayout
       title="Projects"
+      isProjectsIndex
       description="Complete index of robotics research, field platforms, and engineering systems by Aaron E. Wu."
     >
       <header className="note-header">

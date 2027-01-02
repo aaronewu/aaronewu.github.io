@@ -1,0 +1,25 @@
+---
+title: Agentic Robotics Development Pipeline for Containerized Autonomy Stacks
+organization: Aerospace Systems Design Lab (ASDL)
+role: Graduate Researcher
+period: 2025 – Present
+abstract: Standalone multi-agent robotics software development toolkit built around the OpenHands SDK, orchestrating sequential Planner, Developer, Tester, and Reviewer agents inside isolated Docker ROS 2 development containers across local workstations and remote simulation hosts.
+---
+
+Modern robotics stacks span heterogeneous compute targets, containerized ROS 2 workspaces, simulation hosts, and physical field vehicles—making rapid iteration across perception, estimation, and infrastructure repositories slow and error-prone. As part of my graduate research in the Aerospace Systems Design Lab (ASDL), I built a container-native **agentic robotics development pipeline** that integrates autonomous coding agents directly into our existing reproducible Docker development workflow (including containers provisioned via Qix, our lab’s declarative container tool) without modifying target robot repositories.
+
+## Workflow Architecture
+
+<AgenticPipelineDiagram />
+
+## System Design
+
+- **Container-native execution:** Agents execute inside already-provisioned Docker ROS 2 development containers alongside project workspaces (`UCRT`, `GT-BBX`, and simulation stacks), using an isolated locked Python SDK environment that leaves the robot’s runtime dependencies untouched.
+- **Sequential four-role orchestration:** A custom Python CLI (`oh`) launches four structured agent stages (**Planner → Developer → Tester → Reviewer**) over a shared checkout, passing structured reports between roles with per-role model-profile routing and bounded iteration caps.
+- **Remote simulation & multi-target monitoring:** Automates remote SSH tunneling, agent-server provisioning, credential passing over encrypted stdin, checkout locking, and live cross-machine status monitoring across saved simulation PCs and local containers.
+- **Human-in-the-loop safety gate:** Runs conclude in an explicit `awaiting_review` state with diff and test evidence ready for inspection rather than auto-committing directly into vehicle branches; runs stop cleanly on errors, confirmation requests, or user cancellation.
+
+## Validation & Engineering Impact
+
+- Covered by automated test suites verifying container setup reuse, SSH boundary isolation, persisted conversation state, multi-role handoffs, failure handling, and checkout locking.
+- Pairs cleanly with containerized ROS 2 testing infrastructure (`pytest-ros` lifecycle fixtures and reproducible Docker stacks) to accelerate research iteration across multi-domain autonomy repositories.

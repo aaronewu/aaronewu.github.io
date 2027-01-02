@@ -1,29 +1,45 @@
 ---
 title: Distributed ROS 2 + Docker Architecture for Multi-Domain Testbeds
-organization: Aerospace Systems Design Lab (ASDL)
-role: Graduate Researcher
+organization: Aerospace Systems Design Lab (ASDL) · UCRT
+role: Graduate Research Assistant
 period: Fall 2024 – Present
-abstract: Containerized ROS 2 architecture for perception, sensor fusion, navigation, and hardware-in-the-loop validation across heterogeneous air, ground, and marine platforms in the ONR-funded Unmanned Collaborative Research Testbed (UCRT).
+abstract: Containerized ROS 2 perception, mapping, and navigation packages, multi-vehicle field networking, and declarative cross-OS Docker provisioning for the ONR-funded Unmanned Collaborative Research Testbed (UCRT) spanning air, ground, and marine platforms.
 paperUrls:
   - https://ieeexplore.ieee.org/document/11245088
   - https://ieeexplore.ieee.org/document/11244946
 ---
 
-Designed a containerized ROS 2 architecture for perception, navigation, and control services across heterogeneous robotic systems in the Aerospace Systems Design Lab. The work emphasizes reproducible deployment, multi-platform integration, and hardware-in-the-loop validation for field robotics.
+Deploying multi-robot mapping and collaborative autonomy outdoors breaks quickly when each vehicle runs a bespoke OS setup, ad-hoc wireless link, or untested perception stack. In the Aerospace Systems Design Lab (ASDL), I build the containerized ROS 2 software, multi-vehicle field networking, and cross-OS developer infrastructure for the **Unmanned Collaborative Research Testbed (UCRT)**—a multi-domain field platform uniting unmanned surface vehicles (USVs), aerial vehicles (UAVs), and underwater/ground assets.
 
-## Why This Matters
+<div className="project-gallery">
+  <figure>
+    <img src="/images/ucrt_asv_uav.jpeg" alt="UCRT BlueBoat USV equipped with 3D LiDAR, stereo cameras, and RF mast staged beside an autonomous quadcopter on a lake launchpad" />
+    <figcaption>Multi-domain lake deployment staging: UCRT surface vehicle (3D LiDAR, stereo cameras, RF antenna) paired with an autonomous quadcopter on the shore pad.</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/ucrt_ground_station.jpeg" alt="Lake ground-control station showing Heltec Wi-Fi HaLow router, directional antenna on tripod, ROS 2 telemetry laptops, and UAV avionics" />
+    <figcaption>Outdoor networking and ground-control setup: tripod-mounted Wi-Fi HaLow router with directional antenna, ROS 2 telemetry laptops, live map monitor, and UAV avionics.</figcaption>
+  </figure>
+</div>
 
-Robotics teams move faster when deployment is consistent, debuggable, and portable across platforms. Isolating drivers, perception, navigation, and low-level control into containerized services over DDS makes system boundaries explicit and lets the same autonomy stack move between simulation, benchtop HITL rigs, and physical vehicles.
+## System Topology & Containerization
 
-## System Topology
+Isolating sensor drivers, perception, navigation, and low-level control into reproducible Docker containers over ROS 2 DDS keeps vehicle boundaries explicit and allows the exact same autonomy stack to move between simulation workstations and onboard edge computers without dependency drift. I also helped implement **Qix**, an ASDL-developed declarative container-provisioning tool that defines repeatable Docker environments across operating systems—significantly reducing student and researcher onboarding friction for dependency-heavy robotics stacks such as **ArduPilot SITL** and **ROS 2**.
 
 <ContainerGraph />
 
-## Simulation & Validation
+<div className="project-gallery">
+  <figure>
+    <img src="/images/ucrt_lidar.jpeg" alt="Benchtop sensor and power integration on yellow UCRT catamaran hull showing 3D LiDAR mount, stereo camera, and custom compute enclosure" />
+    <figcaption>Benchtop sensor, compute, and power-harness integration on the UCRT surface vehicle (3D LiDAR, stereo camera, and weatherproof electronics bay).</figcaption>
+  </figure>
+</div>
 
-- Built a Gazebo-based simulator generating 100k+ trajectories for training residual models of 3-DOF marine dynamics, alongside custom provisioning scripts to standardize workstation and onboard setup.
-- Designed a real-time embedded Hardware-in-the-Loop (HITL) testing framework for autonomous surface vehicles to validate localization and state-estimation pipelines prior to field deployment.
+## Field Networking & Cross-OS Provisioning
+
+- **Outdoor communications & field ops:** Built around real wireless field constraints (such as sub-GHz Wi-Fi HaLow links and directional ground-station antennas) where intermittent UAV–USV connectivity and packet loss directly constrain map sharing and telemetry.
+- **Cross-OS container provisioning:** Helped implement declarative cross-OS Docker container provisioning (**Qix**), standardizing reproducible development environments and accelerating student setup of dependency-heavy stacks like **ArduPilot SITL** and **ROS 2**.
 
 ## Outcome
 
-Standardized containerized deployment patterns allowed researchers across air, ground, and marine subteams to reproduce runtime environments, run repeatable cross-platform tests, and share software infrastructure across the UCRT testbed.
+Standardized containerized deployment and field-test bring-up across air, ground, and marine subteams—reducing setup friction and supporting two peer-reviewed **IEEE OCEANS 2025** papers on multi-domain robotic field testing and reconfigurable USV testbeds.

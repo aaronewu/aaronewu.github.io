@@ -5,6 +5,7 @@ export default function PaperLayout({
   title,
   description,
   isHome = false,
+  isProjectsIndex = false,
   children
 }) {
   const pageTitle = title ? `${title} — Aaron E. Wu` : 'Aaron E. Wu'
@@ -20,16 +21,12 @@ export default function PaperLayout({
         {!isHome ? (
           <nav className="paper-breadcrumb" aria-label="Site navigation">
             <Link href="/">← Aaron E. Wu</Link>
-            <span className="paper-sep">·</span>
-            <Link href="/projects">All Projects</Link>
-            <span className="paper-sep">·</span>
-            <a
-              href="/resume/Aaron_Wu_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              CV (PDF)
-            </a>
+            {!isProjectsIndex ? (
+              <>
+                <span className="paper-sep">·</span>
+                <Link href="/projects">All Projects</Link>
+              </>
+            ) : null}
           </nav>
         ) : null}
 

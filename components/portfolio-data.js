@@ -1,11 +1,52 @@
-export const selectedWork = [
+export const fieldShowcase = [
+  {
+    slug: 'ucrt-ros2-deployment',
+    title: 'UCRT: Multi-Domain Field Testbed & Outdoor Networking',
+    period: 'Fall 2024 – Present',
+    meta: 'Aerospace Systems Design Lab (ASDL) · ONR-Funded',
+    summary:
+      'Building containerized ROS 2 perception, mapping, and navigation packages across autonomous UAVs, USVs, and AUVs—paired with multi-vehicle Wi-Fi HaLow/directional field networking and declarative cross-OS Docker provisioning (ROS 2, ArduPilot SITL).',
+    image: '/images/ucrt_asv_uav.jpeg',
+    imageAlt:
+      'UCRT surface vehicle with 3D LiDAR and stereo cameras staged beside an autonomous quadcopter by the lake',
+    links: [{ label: 'notes & field photos', href: '/projects/ucrt-ros2-deployment' }]
+  },
+  {
+    slug: 'stinger-tug-education-platform',
+    title: 'Stinger Tug: AE x355 Robotics Course & Outdoor Multi-Robot Mapping Testbed',
+    period: 'Spring 2025 – Present',
+    meta: 'AE x355 Course Coordinator & Research Mentor · Georgia Tech ASDL / MRG',
+    summary:
+      'Dual-purpose program built around Stinger Tug—a low-cost, ROS 2–based educational ASV: coordinating AE x355 each semester for 8–10 student teams (hardware stock, lab schedules, SGA/SOFO finance automation, leadership handoff) while guiding four undergraduates toward a paper developing the fleet into an outdoor multi-robot mapping stepping stone to UCRT.',
+    image: '/images/stinger_outdoor_testbed.jpeg',
+    imageAlt:
+      'Outdoor test tank with Stinger Tug vehicles, buoys, wireless access point, portable power, and ROS 2 ground-station laptops',
+    links: [{ label: 'notes & tank setup', href: '/projects/stinger-tug-education-platform' }]
+  },
+  {
+    slug: 'mrg-leadership-advising',
+    title: 'Marine Robotics Group: Revival & Independent Operations',
+    period: 'Fall 2021 – Present',
+    meta: 'Former President & Electrical Lead · Graduate Advisor',
+    summary:
+      'Joined freshman year on Microtransat when MRG was down to just a few people in 2021, and helped revive the organization—putting in place onboarding, electrical/ROS 2 standards, and procurement workflows across 50+ students/semester so a new generation of students now leads it and runs lake tests independently.',
+    image: '/images/roboboat_testing.jpeg',
+    imageAlt: 'Marine Robotics Group autonomous surface vehicle during lake testing',
+    links: [
+      { label: 'notes & build photos', href: '/projects/mrg-leadership-advising' },
+      { label: 'gt-mrg.org', href: 'https://www.gt-mrg.org/', external: true }
+    ]
+  }
+]
+
+export const enablingTooling = [
   {
     slug: 'nanosam-oak-perception',
-    title: 'Real-Time Edge Object Segmentation with NanoSAM & OAK-D (ROS 2)',
-    meta: 'Edge Perception · Jetson Orin (arm64 / JetPack 6) · 2026 – Present',
+    area: 'Edge Perception',
+    title: 'Containerized NanoSAM + OAK-D Stereo RGB-D Runtime (ROS 2)',
+    period: '2026 – Present',
     summary:
-      'Built a self-contained arm64 Docker perception runtime (aaron2002wu/nanosam_oak:v3) integrating Luxonis OAK-D stereo RGB-D streams, Ultralytics detection, TensorRT-accelerated NanoSAM segmentation (CUDA 12.6 / torch2trt), and ROS 2 Humble with Foxglove telemetry.',
-    diagram: 'nanosam-oak',
+      'Self-contained arm64 Jetson Orin Docker runtime (aaron2002wu/nanosam_oak:v3, JetPack 6 / CUDA 12.6 / TensorRT) pairing Luxonis OAK-D stereo RGB-D streams with Ultralytics detection, NanoSAM segmentation, and Foxglove telemetry.',
     links: [
       { label: 'notes', href: '/projects/nanosam-oak-perception' },
       {
@@ -16,66 +57,13 @@ export const selectedWork = [
     ]
   },
   {
-    slug: 'ucrt-ros2-deployment',
-    title: 'Distributed ROS 2 + Docker Architecture for Multi-Domain Testbeds',
-    meta: 'Aerospace Systems Design Lab (ASDL) · Graduate Researcher · 2024 – Present',
+    slug: 'agentic-robotics-pipeline',
+    area: 'Multi-Agent Dev Pipeline',
+    title: 'Agentic Robotics Development Toolkit for Containerized ROS 2 Stacks',
+    period: '2025 – Present',
     summary:
-      'Designed containerized ROS 2 navigation, perception, and sensor-fusion pipelines for the ONR-funded Unmanned Collaborative Research Testbed (UCRT), alongside a Gazebo simulator (100k+ trajectories) and real-time embedded HITL validation for localization and state estimation.',
-    diagram: 'ros2-stack',
-    links: [
-      { label: 'notes', href: '/projects/ucrt-ros2-deployment' },
-      { label: 'ieee 1', href: 'https://ieeexplore.ieee.org/document/11245088', external: true },
-      { label: 'ieee 2', href: 'https://ieeexplore.ieee.org/document/11244946', external: true }
-    ]
-  },
-  {
-    slug: 'scripps-sonar-navigation',
-    title: 'ASV Side-Scan Sonar Navigation & Localization Datasets',
-    meta: 'UC San Diego Scripps Institution of Oceanography (MPL REU) · Summer 2023',
-    summary:
-      'Integrated side-scan sonar sensing into an autonomous surface vehicle stack with Dr. Florian Meyer’s group, executing ocean field deployments and curating field datasets for localization algorithm validation.',
-    image: '/images/boat.jpeg',
-    imageAlt: 'Autonomous surface vehicle platform during Scripps ocean field testing',
-    links: [{ label: 'notes', href: '/projects/scripps-sonar-navigation' }]
-  },
-  {
-    slug: 'stinger-tug-education-platform',
-    title: 'Stinger Tug: Fleet-Scale Robotics Course & Outdoor Testbed',
-    meta: 'Georgia Tech ASDL / Marine Robotics Group · 2024 – Present',
-    summary:
-      'Founded and ran AE x355 for 8–10 student teams (6–7 students each), managing hardware stock, lab scheduling, procurement automation (SGA & Student Office of Finance workflows), and onboarding. Currently extending Stinger Tug into a compact outdoor field testbed modeled on the UCRT architecture.',
-    image: '/images/stingerTug.jpeg',
-    imageAlt: 'Stinger Tug autonomous surface vehicle operating on the water',
-    links: [
-      { label: 'notes', href: '/projects/stinger-tug-education-platform' },
-      { label: 'ieee', href: 'https://ieeexplore.ieee.org/document/11245086', external: true }
-    ]
-  },
-  {
-    slug: 'mmwave-radiation-measurement',
-    title: '6–110 GHz Robotic Radiation Pattern Measurement Infrastructure',
-    meta: 'Georgia Tech mmWave Antennas & Arrays Lab · 2022 – 2023',
-    summary:
-      'Designed and fabricated precision antenna fixtures for a robotic arm near-to-far-field measurement system operating from 6 to 110 GHz; mounts remain in active lab use as core measurement infrastructure.',
-    image: '/images/measurement_system.jpeg',
-    imageAlt: '6 to 110 GHz robotic antenna radiation measurement system',
-    links: [
-      { label: 'notes', href: '/projects/mmwave-radiation-measurement' },
-      { label: 'ieee', href: 'https://ieeexplore.ieee.org/document/10161734', external: true }
-    ]
-  },
-  {
-    slug: 'underwater-rf-modulation',
-    title: 'Perfect-Pulse Underwater RF Modulation Study',
-    meta: 'Georgia Tech Propagation Group · 2023 · PURA & IEEE DTPI Best Poster',
-    summary:
-      'Modeled submerged antenna transfer functions in HFSS to propose a power-efficient pulse-shaping modulation strategy for underwater RF wireless links.',
-    image: '/images/dtpi.jpeg',
-    imageAlt: 'Poster presentation at IEEE DTPI 2023',
-    links: [
-      { label: 'notes', href: '/projects/underwater-rf-modulation' },
-      { label: 'ieee', href: 'https://ieeexplore.ieee.org/document/10161793', external: true }
-    ]
+      'Standalone OpenHands SDK CLI orchestrating sequential Planner, Developer, Tester, and Reviewer agents inside isolated Docker ROS 2 containers across local workstations and remote SSH sim hosts, with checkout locking and human review gates.',
+    links: [{ label: 'notes', href: '/projects/agentic-robotics-pipeline' }]
   }
 ]
 
@@ -137,76 +125,76 @@ export const publications = [
   }
 ]
 
-export const experienceEntries = [
+export const backgroundSummary = [
   {
     period: '2024 – Present',
-    role: 'Graduate Researcher',
-    org: 'Aerospace Systems Design Lab (ASDL), Georgia Tech',
-    detail:
-      'ONR-funded UCRT multi-domain robotics testbed (Dr. Dimitri Mavris): Gazebo simulator (100k+ trajectories) for 3-DOF residual dynamics, containerized ROS 2 navigation/sensor fusion across air/ground/marine platforms, embedded HITL state-estimation validation, founding instructor of AE x355 (8–10 teams of 6–7 students), and building a compact UCRT-inspired outdoor Stinger Tug testbed.',
-    link: '/projects/ucrt-ros2-deployment'
+    head: 'Ph.D. in Robotics',
+    org: 'Georgia Institute of Technology · M.S. Robotics (2026), B.S. EE (2024, 3 yrs) · GPA 4.00',
+    note: 'Graduate Research Assistant in ASDL (Dr. Dimitri Mavris); semester abroad at Georgia Tech–CNRS IRL 2958 (Metz, France) on THz imaging.'
+  },
+  {
+    period: 'Spring 2025 – Present',
+    head: 'Teaching & Course Operations',
+    org: 'Georgia Institute of Technology',
+    note: 'Graduate TA for Machine Learning (Summer 2026 – Present) and Lead Course Coordinator for AE x355 Marine Robotics Design (Spring 2025 – Present).',
+    link: '/projects/stinger-tug-education-platform'
   },
   {
     period: '2024',
-    role: 'RF Engineering Intern',
-    org: 'SpaceX · Seattle, WA',
-    detail:
-      'Built Python calibration automation for next-generation satellite phased-array measurement systems, cutting test time from 3 hours to 30 seconds under launch production deadlines.',
+    head: 'RF Engineering Intern',
+    org: 'SpaceX (Starshield) · Seattle, WA',
+    note: 'Automated satellite phased-array calibration workflows in Python, reducing test time from 3 hours to 30 seconds under launch deadlines.',
     link: '/projects/spacex-array-calibration'
   },
   {
     period: 'Summer 2023',
-    role: 'Undergraduate Research Intern',
-    org: 'UC San Diego Scripps Institution of Oceanography (MPL REU)',
-    detail:
-      'Integrated side-scan sonar navigation on an autonomous surface vehicle (Dr. Florian Meyer) and collected ocean field datasets for localization validation.',
+    head: 'ONR MPL REU Intern',
+    org: 'UC San Diego Scripps Institution of Oceanography · Dr. Florian Meyer',
+    note: 'Integrated side-scan sonar navigation on an ASV and ran ocean field trials producing datasets for localization validation.',
     link: '/projects/scripps-sonar-navigation'
   },
   {
     period: '2022 – 2023',
-    role: 'Undergraduate Researcher',
+    head: 'Undergraduate RF & Robotics Research',
     org: 'Georgia Tech Propagation Group & mmWave Antennas Lab',
-    detail:
-      'Modeled underwater RF transfer functions in HFSS (Dr. Gregory Durgin; PURA award, IEEE DTPI Best Poster) and engineered 6–110 GHz robotic radiation measurement fixtures (Dr. Nima Ghalichechian).',
-    link: '/projects/underwater-rf-modulation'
-  },
-  {
-    period: '2021 – Present',
-    role: 'President, Electrical & Systems Lead',
-    org: 'Georgia Tech Marine Robotics Group (MRG)',
-    detail:
-      'Scaled technical onboarding, power/compute integration, and field-test readiness across Stinger Tug, RoboBoat, RoboSub, and RobotX student platforms.',
-    link: '/projects/mrg-leadership-advising'
-  }
-]
-
-export const educationEntries = [
-  {
-    period: '2024 – Present',
-    degree: 'Ph.D. in Robotics',
-    institution: 'Georgia Institute of Technology · GPA 4.00',
-    detail:
-      'Focus: autonomous systems, state estimation, deep reinforcement learning, and sim-to-real transfer. Relevant coursework: Deep Reinforcement Learning, Computer Vision, Networked Control, Advanced Mobile Robotics.'
-  },
-  {
-    period: '2021 – 2024',
-    degree: 'B.S. in Electrical Engineering',
-    institution: 'Georgia Institute of Technology · GPA 4.00 (completed in 3 years)',
-    detail:
-      'Semester at Georgia Tech–CNRS IRL 2958 (Metz, France) on terahertz (THz) imaging with Dr. David Citrin. Honors: PURA Salary Award, Eta Kappa Nu Outstanding Senior Scholar, ECE Senior Scholar, Faculty Honors.'
+    note: 'Underwater RF channel modeling & MATLAB pulse synthesis (PURA, IEEE DTPI Best Poster) and 6–110 GHz FANUC robotic-arm antenna scan trajectories & mounts.',
+    link: '/projects/mmwave-radiation-measurement'
   }
 ]
 
 export const projectGroups = [
   {
-    heading: 'Graduate Research & Systems (ASDL)',
+    heading: 'Field Systems & Graduate Research (ASDL)',
     items: [
+      {
+        slug: 'ucrt-ros2-deployment',
+        period: '2024 – Present',
+        title: 'Distributed ROS 2 + Docker Architecture for Multi-Domain Testbeds',
+        summary:
+          'Containerized ROS 2 perception, mapping, and navigation packages across UAVs, USVs, and AUVs with multi-vehicle Wi-Fi HaLow networking and declarative cross-OS Docker provisioning (ROS 2, ArduPilot SITL).',
+        links: [
+          { label: 'notes', href: '/projects/ucrt-ros2-deployment' },
+          { label: 'ieee 1', href: 'https://ieeexplore.ieee.org/document/11245088', external: true },
+          { label: 'ieee 2', href: 'https://ieeexplore.ieee.org/document/11244946', external: true }
+        ]
+      },
+      {
+        slug: 'stinger-tug-education-platform',
+        period: 'Spring 2025 – Present',
+        title: 'Stinger Tug: AE x355 Course & Outdoor Multi-Robot Mapping Testbed',
+        summary:
+          'Recurring AE x355 hands-on marine robotics course (8–10 teams of 6–7 students, stock/lab ops, SGA/SOFO finance automation, handoff) plus guiding 4 undergraduates toward a paper on a low-cost outdoor multi-robot mapping testbed stepping stone to UCRT.',
+        links: [
+          { label: 'notes', href: '/projects/stinger-tug-education-platform' },
+          { label: 'ieee', href: 'https://ieeexplore.ieee.org/document/11245086', external: true }
+        ]
+      },
       {
         slug: 'nanosam-oak-perception',
         period: '2026 – Present',
-        title: 'Real-Time Edge Object Segmentation with NanoSAM & OAK-D (ROS 2)',
+        title: 'Containerized NanoSAM + OAK-D Stereo RGB-D Runtime (ROS 2)',
         summary:
-          'Containerized Jetson Orin (arm64) perception stack combining OAK-D stereo RGB-D, Ultralytics YOLO, TensorRT NanoSAM, and ROS 2 Humble / Foxglove.',
+          'Enabling edge-perception stack on Jetson Orin (arm64) combining OAK-D stereo RGB-D, Ultralytics YOLO, TensorRT NanoSAM, and ROS 2 Humble / Foxglove.',
         links: [
           { label: 'notes', href: '/projects/nanosam-oak-perception' },
           {
@@ -217,37 +205,22 @@ export const projectGroups = [
         ]
       },
       {
-        slug: 'ucrt-ros2-deployment',
-        period: '2024 – Present',
-        title: 'Distributed ROS 2 + Docker Architecture for Multi-Domain Testbeds',
+        slug: 'agentic-robotics-pipeline',
+        period: '2025 – Present',
+        title: 'Agentic Robotics Development Pipeline for Containerized Autonomy Stacks',
         summary:
-          'Containerized navigation, sensor fusion, Gazebo trajectory generation, and HITL validation across heterogeneous platforms.',
-        links: [
-          { label: 'notes', href: '/projects/ucrt-ros2-deployment' },
-          { label: 'ieee 1', href: 'https://ieeexplore.ieee.org/document/11245088', external: true },
-          { label: 'ieee 2', href: 'https://ieeexplore.ieee.org/document/11244946', external: true }
-        ]
-      },
-      {
-        slug: 'stinger-tug-education-platform',
-        period: '2024 – Present',
-        title: 'Stinger Tug: Fleet-Scale Robotics Course & Outdoor Testbed',
-        summary:
-          'Founded and operated AE x355 across 8–10 teams of 6–7 students (hardware stock, lab scheduling, SGA/SOFO finance request automation, onboarding) and extending the platform into a compact UCRT-style outdoor autonomy testbed.',
-        links: [
-          { label: 'notes', href: '/projects/stinger-tug-education-platform' },
-          { label: 'ieee', href: 'https://ieeexplore.ieee.org/document/11245086', external: true }
-        ]
+          'Enabling multi-agent coding orchestration (Planner, Developer, Tester, Reviewer) built on the OpenHands SDK for containerized Docker ROS 2 workspaces across local and remote SSH sim hosts.',
+        links: [{ label: 'notes', href: '/projects/agentic-robotics-pipeline' }]
       }
     ]
   },
   {
-    heading: 'Industry & Undergraduate Research',
+    heading: 'Industry & Earlier Research',
     items: [
       {
         slug: 'spacex-array-calibration',
         period: '2024',
-        title: 'SpaceX Phased-Array Calibration Automation',
+        title: 'SpaceX Starshield Phased-Array Calibration Automation',
         summary:
           'Python calibration automation cutting phased-array test runtime from 3 hours to 30 seconds for production workflows.',
         links: [{ label: 'notes', href: '/projects/spacex-array-calibration' }]
@@ -255,9 +228,9 @@ export const projectGroups = [
       {
         slug: 'scripps-sonar-navigation',
         period: 'Summer 2023',
-        title: 'ASV Side-Scan Sonar Navigation Integration',
+        title: 'ASV Side-Scan Sonar Navigation Integration (ONR REU)',
         summary:
-          'Side-scan sonar integration and ocean field-dataset collection at UC San Diego Scripps MPL REU.',
+          'Side-scan sonar integration and ocean field-dataset collection at UC San Diego Scripps Institution of Oceanography (ONR MPL REU).',
         links: [{ label: 'notes', href: '/projects/scripps-sonar-navigation' }]
       },
       {
@@ -265,7 +238,7 @@ export const projectGroups = [
         period: '2023',
         title: 'Perfect-Pulse Underwater RF Modulation Study',
         summary:
-          'HFSS underwater transfer-function analysis and power-efficient modulation design (PURA, IEEE DTPI Best Poster).',
+          'HFSS underwater transfer-function modeling and MATLAB pulse-synthesis power efficiency study (PURA, IEEE DTPI Best Poster, 1st-author IEEE ORSS 2023).',
         links: [
           { label: 'notes', href: '/projects/underwater-rf-modulation' },
           { label: 'ieee', href: 'https://ieeexplore.ieee.org/document/10161793', external: true }
@@ -276,7 +249,7 @@ export const projectGroups = [
         period: '2022 – 2023',
         title: '6–110 GHz Robotic Radiation Measurement Infrastructure',
         summary:
-          'Custom mechanical mounts and fixture validation for near-to-far-field robotic antenna measurement.',
+          'Planar, cylindrical, and spherical MATLAB scan trajectories on a 6-DOF FANUC arm and custom antenna fixtures for near-to-far-field measurement.',
         links: [
           { label: 'notes', href: '/projects/mmwave-radiation-measurement' },
           { label: 'ieee', href: 'https://ieeexplore.ieee.org/document/10161734', external: true }
@@ -285,22 +258,25 @@ export const projectGroups = [
     ]
   },
   {
-    heading: 'Marine Robotics Group Platforms',
+    heading: 'Marine Robotics Group Organization & Platforms',
     items: [
       {
         slug: 'mrg-leadership-advising',
         period: '2021 – Present',
-        title: 'Marine Robotics Group Leadership & Advising',
+        title: 'Marine Robotics Group Revival & Advising',
         summary:
-          'Technical advising, custom PCB/electrical architecture, and readiness reviews across student marine robotics teams.',
-        links: [{ label: 'notes', href: '/projects/mrg-leadership-advising' }]
+          'Joined freshman year on Microtransat when MRG was down to a few people in 2021, helping revive onboarding, hardware standards, and SGA/SOFO finance automation so a new generation of students now leads MRG and runs lake tests independently.',
+        links: [
+          { label: 'notes', href: '/projects/mrg-leadership-advising' },
+          { label: 'gt-mrg.org', href: 'https://www.gt-mrg.org/', external: true }
+        ]
       },
       {
         slug: 'roboboat-platform',
         period: '2023 – Present',
         title: 'RoboBoat Platform',
         summary:
-          'Power, networking, and systems integration for on-water autonomy testing and competition readiness.',
+          'Power, networking, and systems integration for on-water autonomy testing and team bring-up.',
         links: [{ label: 'notes', href: '/projects/roboboat-platform' }]
       },
       {

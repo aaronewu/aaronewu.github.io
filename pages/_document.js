@@ -4,7 +4,7 @@ export default function Document() {
   const meta = {
     title: 'Aaron E. Wu — Robotics Ph.D. Student, Georgia Tech',
     description:
-      'Aaron E. Wu is a Ph.D. student in Robotics at Georgia Tech working on autonomous systems, state estimation, real-time perception, and sim-to-real transfer.'
+      'Aaron E. Wu is a Ph.D. student in Robotics at Georgia Tech interested in multi-robot mapping for mobile robots, controls, networking, and outdoor field deployment.'
   }
 
   return (
