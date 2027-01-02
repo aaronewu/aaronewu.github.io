@@ -6,6 +6,7 @@ export const fieldShowcase = [
     meta: 'Aerospace Systems Design Lab (ASDL) · ONR-Funded',
     summary:
       'Building containerized ROS 2 perception, mapping, and navigation packages across autonomous UAVs, USVs, and AUVs—paired with multi-vehicle Wi-Fi HaLow/directional field networking and declarative cross-OS Docker provisioning (ROS 2, ArduPilot SITL).',
+    citations: [1, 2],
     image: '/images/ucrt_asv_uav.jpeg',
     imageAlt:
       'UCRT surface vehicle with 3D LiDAR and stereo cameras staged beside an autonomous quadcopter by the lake',
@@ -17,7 +18,8 @@ export const fieldShowcase = [
     period: 'Spring 2025 – Present',
     meta: 'AE x355 Course Coordinator & Research Mentor · Georgia Tech ASDL / MRG',
     summary:
-      'Dual-purpose program built around Stinger Tug—a low-cost, ROS 2–based educational ASV: coordinating AE x355 each semester for 8–10 student teams (hardware stock, lab schedules, SGA/SOFO finance automation, leadership handoff) while guiding four undergraduates toward a paper developing the fleet into an outdoor multi-robot mapping stepping stone to UCRT.',
+      'Two-tier program around Stinger Tug—a low-cost, ROS 2–based educational ASV: coordinating AE x355 each semester for 8–10 teams (50+ students/semester) learning core robotics skills by building and bringing up the hardware (parts stock, lab time, SGA/SOFO purchasing automation, leadership handoff), while advising four undergraduates on a manuscript in progress developing graph-based map representations and factor-graph state estimation on that fleet as an outdoor multi-robot mapping stepping stone to UCRT.',
+    citations: [3],
     image: '/images/stinger_outdoor_testbed.jpeg',
     imageAlt:
       'Outdoor test tank with Stinger Tug vehicles, buoys, wireless access point, portable power, and ROS 2 ground-station laptops',
@@ -69,6 +71,7 @@ export const enablingTooling = [
 
 export const publications = [
   {
+    num: 1,
     authorsBefore: 'J. L. Ortiz Solano, ',
     me: 'A. E. Wu',
     authorsAfter: ', et al.',
@@ -80,6 +83,7 @@ export const publications = [
     ]
   },
   {
+    num: 2,
     authorsBefore: 'T. Devlin, ',
     me: 'A. E. Wu',
     authorsAfter: ', et al.',
@@ -91,6 +95,7 @@ export const publications = [
     ]
   },
   {
+    num: 3,
     authorsBefore: 'A. Chan, ',
     me: 'A. E. Wu',
     authorsAfter: ', et al.',
@@ -102,6 +107,7 @@ export const publications = [
     ]
   },
   {
+    num: 4,
     authorsBefore: '',
     me: 'A. E. Wu',
     authorsAfter: ', et al.',
@@ -113,6 +119,7 @@ export const publications = [
     ]
   },
   {
+    num: 5,
     authorsBefore: 'M. Meng, ',
     me: 'A. E. Wu',
     authorsAfter: ', et al.',
@@ -158,6 +165,7 @@ export const backgroundSummary = [
     head: 'Undergraduate RF & Robotics Research',
     org: 'Georgia Tech Propagation Group & mmWave Antennas Lab',
     note: 'Underwater RF channel modeling & MATLAB pulse synthesis (PURA, IEEE DTPI Best Poster) and 6–110 GHz FANUC robotic-arm antenna scan trajectories & mounts.',
+    citations: [4, 5],
     link: '/projects/mmwave-radiation-measurement'
   }
 ]

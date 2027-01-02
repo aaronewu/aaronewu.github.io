@@ -449,11 +449,45 @@ pre code {
   gap: 0.95rem;
 }
 
+.cite-ref {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  white-space: nowrap;
+  color: var(--ink-subtle);
+}
+
+.cite-ref a {
+  text-decoration: none;
+}
+
+.cite-ref a:hover {
+  text-decoration: underline;
+}
+
 .pub-item {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: baseline;
   margin: 0;
-  padding-bottom: 0.85rem;
+  padding: 0.15rem 0.25rem 0.85rem;
   border-bottom: 1px solid #ecece7;
   line-height: 1.42;
+  scroll-margin-top: 1.5rem;
+}
+
+.pub-item:target {
+  background: #f4f6fa;
+}
+
+.pub-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+.pub-content {
+  min-width: 0;
 }
 
 .pub-item:last-child {

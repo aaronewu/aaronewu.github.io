@@ -60,6 +60,22 @@ function IconDocker() {
   )
 }
 
+function InlineCite({ nums }) {
+  if (!nums?.length) return null
+  return (
+    <span className="cite-ref" aria-label={`Publications ${nums.join(', ')}`}>
+      {' ['}
+      {nums.map((n, i) => (
+        <span key={n}>
+          {i > 0 ? ', ' : ''}
+          <a href={`#pub-${n}`}>{n}</a>
+        </span>
+      ))}
+      {']'}
+    </span>
+  )
+}
+
 export default function HomePage() {
   return (
     <PaperLayout
@@ -219,7 +235,10 @@ export default function HomePage() {
                     )}
                   </span>
                 </p>
-                <p className="work-summary">{item.summary}</p>
+                <p className="work-summary">
+                  {item.summary}
+                  <InlineCite nums={item.citations} />
+                </p>
               </div>
             </article>
           ))}
@@ -265,45 +284,48 @@ export default function HomePage() {
           {publications.map((pub) => {
             const primaryPaper = pub.links.find((l) => l.external)
             return (
-              <li key={pub.title} className="pub-item">
-                <div className="pub-title">
-                  {primaryPaper ? (
-                    <a
-                      href={primaryPaper.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {pub.title}
-                    </a>
-                  ) : (
-                    pub.title
-                  )}
-                </div>
-                <div className="pub-authors">
-                  {pub.authorsBefore}
-                  <span className="pub-me">{pub.me}</span>
-                  {pub.authorsAfter}
-                </div>
-                <div className="pub-footer">
-                  <span className="pub-venue">{pub.venue}</span>
-                  <span className="pub-actions">
-                    {pub.links.map((link) =>
-                      link.external ? (
-                        <a
-                          key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          [{link.label}]
-                        </a>
-                      ) : (
-                        <Link key={link.href} href={link.href}>
-                          [{link.label}]
-                        </Link>
-                      )
+              <li key={pub.title} id={`pub-${pub.num}`} className="pub-item">
+                <span className="pub-num">[{pub.num}]</span>
+                <div className="pub-content">
+                  <div className="pub-title">
+                    {primaryPaper ? (
+                      <a
+                        href={primaryPaper.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {pub.title}
+                      </a>
+                    ) : (
+                      pub.title
                     )}
-                  </span>
+                  </div>
+                  <div className="pub-authors">
+                    {pub.authorsBefore}
+                    <span className="pub-me">{pub.me}</span>
+                    {pub.authorsAfter}
+                  </div>
+                  <div className="pub-footer">
+                    <span className="pub-venue">{pub.venue}</span>
+                    <span className="pub-actions">
+                      {pub.links.map((link) =>
+                        link.external ? (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            [{link.label}]
+                          </a>
+                        ) : (
+                          <Link key={link.href} href={link.href}>
+                            [{link.label}]
+                          </Link>
+                        )
+                      )}
+                    </span>
+                  </div>
                 </div>
               </li>
             )
@@ -332,7 +354,10 @@ export default function HomePage() {
                 <td>
                   <span className="entry-head">{entry.head}</span>{' '}
                   <span className="entry-org">— {entry.org}</span>
-                  <p className="entry-detail">{entry.note}</p>
+                  <p className="entry-detail">
+                    {entry.note}
+                    <InlineCite nums={entry.citations} />
+                  </p>
                 </td>
                 <td className="col-links">
                   {entry.link ? <Link href={entry.link}>[notes]</Link> : null}
